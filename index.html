@@ -1,180 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier — Artist & Fashion Designer</title>
-<meta name="description" content="Portfolio of an artist and couture designer: drawing, painting and fashion design.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A personal art portfolio and visual archive.">
+<title>Atelier — Artist Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<!-- Curtain intro -->
-<div class="loader" id="loader">
-  <div class="loader__panel loader__panel--l"></div>
-  <div class="loader__panel loader__panel--r"></div>
-  <div class="loader__center">
-    <span class="loader__mono" data-bind="monogram">A</span>
-    <span class="loader__line"></span>
-    <span class="loader__sub">Haute Couture &middot; Fine Art</span>
-  </div>
-</div>
-
 <div class="grain"></div>
-<div class="cursor" id="cursor"></div>
-
-<!-- Navigation -->
-<header class="nav" id="nav">
-  <a href="#top" class="nav__logo" data-bind="name">Your Name</a>
-  <nav class="nav__links">
-    <a href="#atelier">Atelier</a>
-    <a href="#disciplines">Métiers</a>
-    <a href="#collection">Collection</a>
-    <a href="#process">Process</a>
-    <a href="#chronicle">Chronicle</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+<header class="topbar" id="topbar">
+  <a class="wordmark" href="#profile">A<span>✳</span></a>
+  <nav id="navLinks"><a href="#profile">The artist</a><a href="#mediums">The materials</a><a href="#contact">Correspondence</a><button class="owner-edit-trigger" id="openEditor">EDIT PORTFOLIO ✳</button></nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
 </header>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero__ornament hero__ornament--tl"></div>
-  <div class="hero__ornament hero__ornament--br"></div>
-  <p class="hero__eyebrow reveal">Collection <em>Portfolio</em> &mdash; <span id="year">2026</span></p>
-  <h1 class="hero__title">
-    <span class="hero__first reveal" data-bind="firstName">Your</span>
-    <span class="hero__last reveal" data-bind="lastName">Name</span>
-  </h1>
-  <p class="hero__tagline reveal" data-bind="tagline">Draughtswoman, painter &amp; couturier of dreams.</p>
-  <div class="hero__rose reveal" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width=".6" id="roseSvg"></g></svg>
+<main id="mainPage">
+<section class="profile section" id="profile">
+  <div class="profile-topline"><span>ARTIST PROFILE / 01</span><span>A LIFE IN LINES, COLOUR & CURIOSITY</span></div>
+  <div class="profile-layout">
+    <div class="profile-copy">
+      <p class="kicker">The person behind the paint</p>
+      <h1>Hello, I'm<br><i data-edit="name">Your Name</i><span class="title-star">✳</span></h1>
+      <p class="profile-lead" data-edit="role">Artist, image-maker, and collector of little details.</p>
+      <p class="profile-bio" data-edit="bio">I make art to give ideas somewhere to live. My practice moves between drawing and painting, with a soft spot for expressive lines, layered colour, and the happy accidents that happen along the way.</p>
+      <div class="profile-facts">
+        <div class="fact-card"><span>BASED IN</span><b data-edit="location">Laguna, Philippines</b></div>
+        <div class="fact-card"><span>CREATIVE INTERESTS</span><b data-edit="interests">Illustration · Painting · Visual storytelling</b></div>
+        <div class="fact-card"><span>EDUCATION</span><b data-edit="education">Add your school / course</b></div>
+        <div class="fact-card"><span>OPEN TO</span><b data-edit="availability">Commissions · Collaborations · Creative projects</b></div>
+      </div>
+      <div class="profile-actions"><a class="text-link" href="#mediums">Wander through my work <span>↘</span></a><a class="quiet-link" href="#contact">Get in touch</a></div>
+    </div>
+    <div class="profile-portrait-wrap">
+      <div class="portrait-frame">
+        <div class="portrait-placeholder" id="portraitPlaceholder"><span>YOUR<br>PORTRAIT</span><b>✳</b><small>ADD YOUR PHOTO IN SCRIPT.JS</small></div>
+        <img id="artistPortrait" alt="Portrait of the artist" hidden>
+      </div>
+      <p class="portrait-caption">FIG. 01 — THE ARTIST, IN HER OWN WORLD</p>
+      <span class="portrait-side-note">A CREATIVE PRACTICE</span>
+    </div>
   </div>
-  <a href="#collection" class="hero__cta reveal"><span>Enter the Collection</span><i></i></a>
-  <div class="hero__scroll">Scroll</div>
+  <div class="profile-bottom-note"><span>01 — ABOUT THE ARTIST</span><span>MADE WITH A LITTLE TOO MUCH IMAGINATION ✳</span></div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <span>Drawing</span><b>✦</b><span>Painting</span><b>✦</b><span>Couture</span><b>✦</b><span>Illustration</span><b>✦</b><span>Textile</span><b>✦</b><span>Silhouette</span><b>✦</b>
-    <span>Drawing</span><b>✦</b><span>Painting</span><b>✦</b><span>Couture</span><b>✦</b><span>Illustration</span><b>✦</b><span>Textile</span><b>✦</b><span>Silhouette</span><b>✦</b>
-  </div>
-</div>
+<div class="ticker" aria-hidden="true"><div>MADE BY HAND ✳ COLOUR & FORM ✳ EXPERIMENT / EXPRESSION ✳ MADE BY HAND ✳ COLOUR & FORM ✳ EXPERIMENT / EXPRESSION ✳</div></div>
 
-<!-- ATELIER / ABOUT -->
-<section class="atelier section" id="atelier">
-  <div class="section__head reveal">
-    <span class="num">I</span>
-    <h2>The <em>Atelier</em></h2>
+<section class="medium-section section" id="mediums">
+  <div class="section-heading">
+    <div><p class="kicker">02 / THE MATERIAL FILES</p><h2>The medium is<br>the <i>message.</i></h2></div>
+    <p class="heading-aside">Five materials. Many moods. A rather full sketchbook. Each one opens a different chapter of the work.</p>
   </div>
-  <div class="atelier__grid">
-    <figure class="atelier__portrait reveal" id="portrait">
-      <div class="frame">
-        <div class="frame__inner" id="portraitInner">
-          <span class="portrait__ph">Place your portrait<br><small>set <code>portrait</code> in script.js</small></span>
+  <div class="medium-cards" id="mediumCards"></div>
+  <p class="medium-footnote">PICK ONE. THERE'S A WHOLE LITTLE WORLD BEHIND EACH.</p>
+</section>
+
+<section class="contact section" id="contact">
+  <div class="contact-shell">
+    <div class="contact-heading">
+      <p class="kicker">03 / The beginning of something</p>
+      <h2>Have a project<br>brewing in that <i>brilliant head?</i></h2>
+      <p class="contact-intro">A commission, a collaboration, a creative what-if — I'm all ears. Tell me what you're imagining and let's see what we can make of it.</p>
+      <div class="contact-direct">
+        <span class="contact-label">PREFER THE CLASSIC ROUTE?</span>
+        <a class="contact-email" id="emailLink" href="mailto:hello@example.com">hello@example.com ↗</a>
+        <p>For commissions, collaborations, artwork inquiries, or a friendly hello.</p>
+        <div class="contact-social" id="socialLinks"></div>
+      </div>
+    </div>
+    <form class="message-form" id="messageForm">
+      <div class="form-head"><div><span>THE PROJECT BRIEF</span><p>A few details to help me picture what you have in mind.</p></div><span aria-hidden="true">✳</span></div>
+
+      <div class="form-section-label"><span>01</span> YOUR DETAILS</div>
+      <div class="form-row">
+        <div class="field"><label for="senderName">YOUR NAME <em>*</em></label><input id="senderName" name="name" autocomplete="name" placeholder="What should I call you?" required></div>
+        <div class="field"><label for="senderEmail">EMAIL ADDRESS <em>*</em></label><input id="senderEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      </div>
+
+      <div class="form-section-label"><span>02</span> THE PROJECT</div>
+      <div class="form-row">
+        <div class="field"><label for="messageType">WHAT ARE YOU LOOKING FOR? <em>*</em></label>
+          <select id="messageType" name="type" required>
+            <option value="" disabled selected>Choose a project type</option>
+            <option value="Art commission">An original artwork / commission</option>
+            <option value="Portrait commission">A portrait</option>
+            <option value="Illustration project">An illustration</option>
+            <option value="Creative collaboration">A creative collaboration</option>
+            <option value="Artwork inquiry">An existing artwork inquiry</option>
+            <option value="Other project">Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="projectUse">WHAT WILL IT BE USED FOR?</label>
+          <select id="projectUse" name="use">
+            <option value="">Choose an intended use</option>
+            <option>Personal use / collection</option>
+            <option>Gift</option>
+            <option>Event / occasion</option>
+            <option>Brand / business</option>
+            <option>Editorial / publication</option>
+            <option>Social media / digital</option>
+            <option>Other / not sure yet</option>
+          </select>
         </div>
       </div>
-      <figcaption data-bind="portraitCaption">The artist, in the studio.</figcaption>
-    </figure>
-    <div class="atelier__text">
-      <p class="lead reveal" data-bind="lead">I draw the woman before she exists, paint the atmosphere she walks through, and cut the cloth that finally lets her appear.</p>
-      <p class="reveal" data-bind="bio1">Write a few lines about your story here — where you began, what first made you pick up a pencil or a brush, and the moment fashion and fine art became one language for you.</p>
-      <p class="reveal" data-bind="bio2">Describe your influences, your signature style, and what you want people to feel when they stand in front of your work or wear your designs.</p>
-      <ul class="facts reveal" id="facts"></ul>
+      <div class="form-row">
+        <div class="field"><label for="projectSize">SIZE OR FORMAT</label><input id="projectSize" name="size" placeholder="e.g. A4, A3, digital, flexible"></div>
+        <div class="field"><label for="projectBudget">ESTIMATED BUDGET</label>
+          <select id="projectBudget" name="budget">
+            <option value="">Prefer to discuss</option>
+            <option>Below ₱1,000</option>
+            <option>₱1,000–₱3,000</option>
+            <option>₱3,000–₱5,000</option>
+            <option>₱5,000–₱10,000</option>
+            <option>₱10,000+</option>
+            <option>Open to quotation</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="projectDeadline">IDEAL DEADLINE</label><input id="projectDeadline" name="deadline" type="date"></div>
+        <div class="field"><label for="projectReference">REFERENCE / INSPIRATION LINK</label><input id="projectReference" name="reference" type="url" placeholder="Paste a link (optional)"></div>
+      </div>
+
+      <div class="form-section-label"><span>03</span> THE CREATIVE DIRECTION</div>
+      <div class="field"><label for="senderMessage">TELL ME ABOUT YOUR IDEA <em>*</em></label><textarea id="senderMessage" name="message" rows="5" placeholder="Share the concept, subject, mood, preferred medium, colours, important details, or anything you would love to see in the final piece..." required></textarea><small class="field-hint">No need to have everything figured out. A rough idea is a lovely place to start.</small></div>
+      <div class="field consent-field"><label class="check-label"><input id="replyConsent" type="checkbox" checked><span>It's okay to contact me about this inquiry using the email address above.</span></label></div>
+      <button type="submit" class="send-button"><span>SEND PROJECT INQUIRY</span><b>↗</b></button>
+      <small class="form-note">Your email app will open with your project brief prepared. No account or sign-up needed.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- A distinct, full-screen-feeling medium archive view. -->
+<section class="medium-room" id="mediumRoom" aria-hidden="true">
+  <div class="room-topline"><span>THE PRIVATE COLLECTION / 02</span></div>
+  <div class="room-heading">
+    <div><p class="kicker" id="roomKicker">INSIDE THE COLLECTION</p><h1 id="roomTitle">Pencil <i>studies.</i></h1></div>
+    <p id="roomDescription">A collection of works made with this medium.</p>
+  </div>
+  <div class="room-rule"><span id="roomCount">00 PIECES</span><span>OPEN A PIECE TO READ ITS STORY ↗</span></div>
+  <div class="art-grid room-grid" id="roomGrid"></div>
+  <div class="room-bottom"><span>END OF THIS CHAPTER</span><button class="back-button" id="roomBackBottom">RETURN TO THE MATERIALS ↑</button></div>
+</section>
+
+<footer><span>ATELIER / PERSONAL ART PORTFOLIO</span><span>MADE WITH CURIOSITY ✳ © <span id="year"></span></span></footer>
+
+
+<!-- Owner-only editor: edits are stored in this browser until exported. -->
+<div class="editor-backdrop" id="editorBackdrop" aria-hidden="true">
+  <section class="editor-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="editor-header">
+      <div><p class="kicker">THE PRIVATE STUDIO</p><h2 id="editorTitle">Portfolio <i>editor.</i></h2></div>
+      <button class="editor-close" id="closeEditor" aria-label="Close editor">×</button>
     </div>
-  </div>
-</section>
-
-<!-- DISCIPLINES -->
-<section class="disciplines section" id="disciplines">
-  <div class="section__head reveal">
-    <span class="num">II</span>
-    <h2>Mastery of <em>Three Métiers</em></h2>
-  </div>
-  <div class="disc__grid" id="discGrid"></div>
-</section>
-
-<!-- COLLECTION -->
-<section class="collection section" id="collection">
-  <div class="section__head reveal">
-    <span class="num">III</span>
-    <h2>The <em>Collection</em></h2>
-  </div>
-  <div class="filters reveal" id="filters">
-    <button class="is-active" data-filter="all">All</button>
-    <button data-filter="Drawing">Drawing</button>
-    <button data-filter="Painting">Painting</button>
-    <button data-filter="Fashion">Fashion Design</button>
-  </div>
-  <div class="gallery" id="gallery"></div>
-</section>
-
-<!-- QUOTE -->
-<section class="quote">
-  <div class="quote__bg"></div>
-  <blockquote class="reveal">
-    <p data-bind="quote">Fashion is the art of making the impossible wearable.</p>
-    <cite data-bind="quoteBy">— Your Name</cite>
-  </blockquote>
-</section>
-
-<!-- PROCESS -->
-<section class="process section" id="process">
-  <div class="section__head reveal">
-    <span class="num">IV</span>
-    <h2>From Sketch <em>to Silhouette</em></h2>
-  </div>
-  <ol class="steps" id="steps"></ol>
-</section>
-
-<!-- CHRONICLE -->
-<section class="chronicle section" id="chronicle">
-  <div class="section__head reveal">
-    <span class="num">V</span>
-    <h2>The <em>Chronicle</em></h2>
-  </div>
-  <div class="timeline" id="timeline"></div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact section" id="contact">
-  <div class="contact__inner">
-    <p class="eyebrow reveal">Commissions &middot; Collaborations &middot; Exhibitions</p>
-    <h2 class="contact__title reveal">Let us create <em>something divine.</em></h2>
-    <a class="contact__mail reveal" id="mailLink" href="mailto:hello@example.com">hello@example.com</a>
-    <div class="contact__cols reveal">
-      <div><h4>Based in</h4><p data-bind="location">City, Country</p></div>
-      <div><h4>Telephone</h4><p data-bind="phone">+00 000 000 0000</p></div>
-      <div><h4>Follow</h4><p id="socials"></p></div>
+    <p class="editor-intro">Your studio, your archive. Update your profile and artwork here; saved changes appear on the portfolio straight away.</p>
+    <div class="editor-tabs">
+      <button class="editor-tab active" data-tab="profileEditor">PERSONAL DETAILS</button>
+      <button class="editor-tab" data-tab="artworkEditor">ARTWORKS</button>
     </div>
-  </div>
-</section>
-
-<footer class="footer">
-  <span data-bind="name">Your Name</span>
-  <span class="footer__mid">✦</span>
-  <span>&copy; <span id="yearFoot">2026</span> All rights reserved</span>
-</footer>
-
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox__close" id="lbClose" aria-label="Close">&times;</button>
-  <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous">&#8592;</button>
-  <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next">&#8594;</button>
-  <div class="lightbox__stage">
-    <div class="lightbox__art" id="lbArt"></div>
-    <div class="lightbox__cap">
-      <span id="lbCat"></span>
-      <h3 id="lbTitle"></h3>
-      <p id="lbMeta"></p>
+    <div class="editor-pane active" id="profileEditor">
+      <div class="editor-section-heading"><span>01 / ARTIST PROFILE</span><h3>The person behind the practice.</h3><p>Keep your introduction, contact details and social links current.</p></div>
+      <div class="editor-form-grid">
+        <label>YOUR NAME<input id="editName" placeholder="Your name"></label>
+        <label>ARTIST TAGLINE<input id="editRole" placeholder="Artist, image-maker..."></label>
+        <label class="wide">BIOGRAPHY<textarea id="editBio" rows="4" placeholder="Tell visitors about yourself..."></textarea></label>
+        <label>LOCATION<input id="editLocation" placeholder="City, Country"></label>
+        <label>EDUCATION<input id="editEducation" placeholder="School / course"></label>
+        <label class="wide">CREATIVE INTERESTS<input id="editInterests" placeholder="Illustration · Painting · Visual storytelling"></label>
+        <label class="wide">AVAILABILITY<input id="editAvailability" placeholder="Commissions · Collaborations"></label>
+        <label>CONTACT EMAIL<input id="editEmail" type="email" placeholder="you@example.com"></label>
+        <label>PORTRAIT PHOTO<input id="editPortrait" type="file" accept="image/*"></label>
+        <label>FACEBOOK PROFILE LINK<input id="editFacebook" type="url" placeholder="https://facebook.com/yourprofile"></label>
+        <label>INSTAGRAM PROFILE LINK<input id="editInstagram" type="url" placeholder="https://instagram.com/yourusername"></label>
+        <label class="wide">TIKTOK PROFILE LINK<input id="editTiktok" type="url" placeholder="https://tiktok.com/@yourusername"></label>
+      </div>
+      <div class="editor-actions"><button class="editor-primary" id="saveProfile">SAVE PERSONAL DETAILS ↗</button></div>
     </div>
-  </div>
+    <div class="editor-pane" id="artworkEditor">
+      <div class="editor-section-heading"><span>02 / THE ART ARCHIVE</span><h3>Every piece has a place.</h3><p>Add new work, refine existing entries, or remove pieces from your collection.</p></div>
+      <div class="artwork-editor-top"><p id="artworkEditorCount">Your collection, arranged by creation date.</p><button class="editor-secondary" id="newArtwork">＋ ADD AN ARTWORK</button></div>
+      <div class="artwork-editor-list" id="artworkEditorList"></div>
+      <div class="artwork-form" id="artworkForm">
+        <div class="artwork-form-heading"><div><span class="form-step-label">ARTWORK DETAILS</span><h3 id="artFormHeading">A new addition</h3></div><button class="editor-text-button" id="cancelArtwork">CLOSE ×</button></div>
+        <input type="hidden" id="editArtworkId">
+        <div class="editor-form-grid">
+          <label>ARTWORK TITLE<input id="artTitle" placeholder="Give this piece a name"></label>
+          <label>MEDIUM<select id="artMedium"><option>Pencil</option><option>Charcoal</option><option>Watercolor</option><option>Pen</option><option>Acrylic</option></select></label>
+          <label>DATE CREATED<input id="artDate" placeholder="e.g. December 2026"><small>Use a month and year or a full date. Your archive sorts oldest to newest.</small></label>
+          <label>ARTWORK IMAGE<input id="artImage" type="file" accept="image/*"></label>
+          <label class="wide">DESCRIPTION<textarea id="artDescription" rows="4" placeholder="The idea, process, inspiration, or story behind this work..."></textarea></label>
+        </div>
+        <div class="editor-actions"><button class="editor-primary" id="saveArtwork">SAVE ARTWORK ↗</button></div>
+      </div>
+    </div>
+    <div class="editor-footer">
+      <span>YOUR PRIVATE EDITING SPACE</span>
+      <button class="editor-secondary" id="exportPortfolio">EXPORT BACKUP</button>
+    </div>
+    <p class="editor-footnote">Note: edits are stored in this browser. Use Export Backup to keep a copy. To publish changes for everyone, you'll need to transfer the updated content to your hosted site or connect a database/CMS.</p>
+  </section>
 </div>
 
+<div class="modal" id="artModal" aria-hidden="true">
+  <button class="modal-close" id="modalClose" aria-label="Close artwork details">×</button>
+  <button class="modal-arrow prev" id="modalPrev" aria-label="Previous artwork">←</button>
+  <button class="modal-arrow next" id="modalNext" aria-label="Next artwork">→</button>
+  <div class="modal-content"><div class="modal-image" id="modalImage"></div><div class="modal-info">
+    <p class="kicker" id="modalMedium"></p><h2 id="modalTitle"></h2><p class="modal-date" id="modalDate"></p>
+    <div class="modal-rule"></div><p id="modalDescription"></p><span class="modal-index" id="modalIndex"></span>
+  </div></div>
+</div>
 <script src="script.js"></script>
-</body>
-</html>
+</body></html>
