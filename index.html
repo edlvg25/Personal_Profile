@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier — Artist & Fashion Designer</title>
+<meta name="description" content="Portfolio of an artist and couture designer: drawing, painting and fashion design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Curtain intro -->
+<div class="loader" id="loader">
+  <div class="loader__panel loader__panel--l"></div>
+  <div class="loader__panel loader__panel--r"></div>
+  <div class="loader__center">
+    <span class="loader__mono" data-bind="monogram">A</span>
+    <span class="loader__line"></span>
+    <span class="loader__sub">Haute Couture &middot; Fine Art</span>
+  </div>
+</div>
+
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" data-bind="name">Your Name</a>
+  <nav class="nav__links">
+    <a href="#atelier">Atelier</a>
+    <a href="#disciplines">Métiers</a>
+    <a href="#collection">Collection</a>
+    <a href="#process">Process</a>
+    <a href="#chronicle">Chronicle</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero__ornament hero__ornament--tl"></div>
+  <div class="hero__ornament hero__ornament--br"></div>
+  <p class="hero__eyebrow reveal">Collection <em>Portfolio</em> &mdash; <span id="year">2026</span></p>
+  <h1 class="hero__title">
+    <span class="hero__first reveal" data-bind="firstName">Your</span>
+    <span class="hero__last reveal" data-bind="lastName">Name</span>
+  </h1>
+  <p class="hero__tagline reveal" data-bind="tagline">Draughtswoman, painter &amp; couturier of dreams.</p>
+  <div class="hero__rose reveal" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width=".6" id="roseSvg"></g></svg>
+  </div>
+  <a href="#collection" class="hero__cta reveal"><span>Enter the Collection</span><i></i></a>
+  <div class="hero__scroll">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Drawing</span><b>✦</b><span>Painting</span><b>✦</b><span>Couture</span><b>✦</b><span>Illustration</span><b>✦</b><span>Textile</span><b>✦</b><span>Silhouette</span><b>✦</b>
+    <span>Drawing</span><b>✦</b><span>Painting</span><b>✦</b><span>Couture</span><b>✦</b><span>Illustration</span><b>✦</b><span>Textile</span><b>✦</b><span>Silhouette</span><b>✦</b>
+  </div>
+</div>
+
+<!-- ATELIER / ABOUT -->
+<section class="atelier section" id="atelier">
+  <div class="section__head reveal">
+    <span class="num">I</span>
+    <h2>The <em>Atelier</em></h2>
+  </div>
+  <div class="atelier__grid">
+    <figure class="atelier__portrait reveal" id="portrait">
+      <div class="frame">
+        <div class="frame__inner" id="portraitInner">
+          <span class="portrait__ph">Place your portrait<br><small>set <code>portrait</code> in script.js</small></span>
+        </div>
+      </div>
+      <figcaption data-bind="portraitCaption">The artist, in the studio.</figcaption>
+    </figure>
+    <div class="atelier__text">
+      <p class="lead reveal" data-bind="lead">I draw the woman before she exists, paint the atmosphere she walks through, and cut the cloth that finally lets her appear.</p>
+      <p class="reveal" data-bind="bio1">Write a few lines about your story here — where you began, what first made you pick up a pencil or a brush, and the moment fashion and fine art became one language for you.</p>
+      <p class="reveal" data-bind="bio2">Describe your influences, your signature style, and what you want people to feel when they stand in front of your work or wear your designs.</p>
+      <ul class="facts reveal" id="facts"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINES -->
+<section class="disciplines section" id="disciplines">
+  <div class="section__head reveal">
+    <span class="num">II</span>
+    <h2>Mastery of <em>Three Métiers</em></h2>
+  </div>
+  <div class="disc__grid" id="discGrid"></div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection section" id="collection">
+  <div class="section__head reveal">
+    <span class="num">III</span>
+    <h2>The <em>Collection</em></h2>
+  </div>
+  <div class="filters reveal" id="filters">
+    <button class="is-active" data-filter="all">All</button>
+    <button data-filter="Drawing">Drawing</button>
+    <button data-filter="Painting">Painting</button>
+    <button data-filter="Fashion">Fashion Design</button>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote">
+  <div class="quote__bg"></div>
+  <blockquote class="reveal">
+    <p data-bind="quote">Fashion is the art of making the impossible wearable.</p>
+    <cite data-bind="quoteBy">— Your Name</cite>
+  </blockquote>
+</section>
+
+<!-- PROCESS -->
+<section class="process section" id="process">
+  <div class="section__head reveal">
+    <span class="num">IV</span>
+    <h2>From Sketch <em>to Silhouette</em></h2>
+  </div>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<!-- CHRONICLE -->
+<section class="chronicle section" id="chronicle">
+  <div class="section__head reveal">
+    <span class="num">V</span>
+    <h2>The <em>Chronicle</em></h2>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+  <div class="contact__inner">
+    <p class="eyebrow reveal">Commissions &middot; Collaborations &middot; Exhibitions</p>
+    <h2 class="contact__title reveal">Let us create <em>something divine.</em></h2>
+    <a class="contact__mail reveal" id="mailLink" href="mailto:hello@example.com">hello@example.com</a>
+    <div class="contact__cols reveal">
+      <div><h4>Based in</h4><p data-bind="location">City, Country</p></div>
+      <div><h4>Telephone</h4><p data-bind="phone">+00 000 000 0000</p></div>
+      <div><h4>Follow</h4><p id="socials"></p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span data-bind="name">Your Name</span>
+  <span class="footer__mid">✦</span>
+  <span>&copy; <span id="yearFoot">2026</span> All rights reserved</span>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous">&#8592;</button>
+  <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next">&#8594;</button>
+  <div class="lightbox__stage">
+    <div class="lightbox__art" id="lbArt"></div>
+    <div class="lightbox__cap">
+      <span id="lbCat"></span>
+      <h3 id="lbTitle"></h3>
+      <p id="lbMeta"></p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
